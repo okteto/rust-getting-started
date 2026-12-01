@@ -1,4 +1,4 @@
-FROM rust:1.100.0-trixie AS dev
+FROM rust:1.100.1-trixie AS dev
 
 # Cargo compiles into this folder, not into the "target" folder of the working
 # directory, so the builds and the tests of the Okteto Manifest use one path
