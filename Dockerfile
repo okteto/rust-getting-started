@@ -1,4 +1,4 @@
-FROM rust:1.100.1-trixie AS dev
+FROM rust:1.101.0-trixie AS dev
 
 # Cargo compiles into this folder, not into the "target" folder of the working
 # directory, so the builds and the tests of the Okteto Manifest use one path
@@ -13,7 +13,7 @@ RUN apt-get update && \
 # Okteto Manifest use the same two caches
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/src/target \
-    cargo install --locked --root /usr/local watchexec-cli@2.8.0
+    cargo install --locked --root /usr/local watchexec-cli@2.10.0
 
 WORKDIR /usr/src/app
 COPY . .
